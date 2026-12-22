@@ -130,32 +130,52 @@ const totalAmenities = amenities.categories.reduce((sum, category) => sum + cate
         title="El valor está en los detalles."
         lead="Cada propiedad que gestionamos va incorporando, con el tiempo, una serie de detalles que suben el valor percibido sin que el propietario tenga que pagarlos aparte."
       />
-      <ol class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <p class="mt-4 text-sm text-muted">Pasa el cursor o toca cada símbolo para ver el detalle en foto.</p>
+      <ol class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {
           amenities.categories.map((category, index) => (
-            <li class="amenity-category reveal" style={`--reveal-delay: ${index * 90}ms`}>
+            <li class={`amenity-category reveal amenity-${category.key}`} style={`--reveal-delay: ${index * 90}ms`}>
               <div class="flex items-center justify-between">
-                <span class="grid size-12 place-items-center rounded-full border border-gold/50 text-gold-ink">
-                  <Icon name={category.icon} class="size-6" />
-                </span>
+                <span class="amenity-badge"><Icon name={category.icon} class="size-7" /></span>
                 <span class="num text-2xl">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <h3 class="mt-5 font-display text-xl font-bold">{category.name}</h3>
               <p class="mt-2 text-[0.95rem] leading-snug text-muted">{category.tagline}</p>
-              <p class="mt-5 font-ui text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">
-                {category.items.length} detalles
-              </p>
-              <ul class="mt-3 flex flex-wrap gap-2">
-                {category.items.map((item) => (
-                  <li class="grid size-9 place-items-center rounded-full bg-cream text-ink" title={item.name}>
-                    <Icon name={item.icon} class="size-[1.15rem]" label={item.name} />
+              <p class="mt-5 font-ui text-xs font-semibold tracking-[0.16em] uppercase amenity-count">{category.items.length} detalles</p>
+              <ul class="mt-3 flex flex-wrap gap-2.5">
+                {category.items.map((item, itemIndex) => (
+                  <li>
+                    <button type="button" class={`amenity-icon ${itemIndex===0?'is-active':''}`} aria-label={item.name} data-amenity data-name={item.name} data-blurb={item.blurb} data-img={`/amenities/${item.icon}.jpg`}>
+                      <Icon name={item.icon} class="size-6" label={item.name} />
+                    </button>
                   </li>
                 ))}
               </ul>
+              <figure class="amenity-preview">
+                <img src={`/amenities/${category.items[0].icon}.jpg`} alt={category.items[0].name} loading="lazy" />
+                <figcaption><strong>{category.items[0].name}</strong><span>{category.items[0].blurb}</span></figcaption>
+              </figure>
             </li>
           ))
         }
       </ol>
+      <script>
+        document.querySelectorAll('.amenity-category').forEach((card)=>{
+          const img=card.querySelector('.amenity-preview img');
+          const title=card.querySelector('.amenity-preview strong');
+          const text=card.querySelector('.amenity-preview span');
+          const show=(btn)=>{
+            card.querySelectorAll('.amenity-icon').forEach(b=>b.classList.toggle('is-active',b===btn));
+            img.classList.remove('pop'); void img.offsetWidth;
+            img.src=btn.dataset.img; img.alt=btn.dataset.name; title.textContent=btn.dataset.name; text.textContent=btn.dataset.blurb; img.classList.add('pop');
+          };
+          card.querySelectorAll('[data-amenity]').forEach(btn=>{
+            btn.addEventListener('mouseenter',()=>show(btn));
+            btn.addEventListener('focus',()=>show(btn));
+            btn.addEventListener('click',()=>show(btn));
+          });
+        });
+      </script>
     </div>
   </section>
 
@@ -233,15 +253,20 @@ const totalAmenities = amenities.categories.reduce((sum, category) => sum + cate
     border-radius: var(--radius-card);
     background-color: var(--color-cream);
   }
-  .amenity-category {
-    display: flex;
-    flex-direction: column;
-    padding: 1.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    background-color: var(--color-paper);
-    box-shadow: var(--shadow-card);
-  }
+  .amenity-category{--accent:#e25822;--soft:#fff1e6;display:flex;flex-direction:column;padding:1.75rem;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-top:6px solid var(--accent);border-radius:var(--radius-card);background:linear-gradient(160deg,var(--soft),var(--color-paper) 55%);box-shadow:var(--shadow-card);transition:transform .35s ease,box-shadow .35s ease}
+  .amenity-category:hover{transform:translateY(-6px);box-shadow:0 24px 45px -20px color-mix(in srgb,var(--accent) 55%,transparent)}
+  .amenity-wow{--accent:#7c3aed;--soft:#f1eaff}.amenity-confort{--accent:#0f766e;--soft:#e6f6f2}.amenity-practico{--accent:#b45309;--soft:#fff6df}
+  .amenity-badge{display:grid;width:3.25rem;height:3.25rem;place-items:center;border-radius:999px;background:var(--accent);color:white;box-shadow:0 10px 22px -10px var(--accent)}
+  .amenity-count{color:var(--accent)}
+  .amenity-icon{display:grid;width:3rem;height:3rem;place-items:center;border-radius:999px;border:2px solid color-mix(in srgb,var(--accent) 45%,transparent);background:white;color:var(--accent);cursor:pointer;transition:all .25s ease}
+  .amenity-icon:hover,.amenity-icon:focus-visible,.amenity-icon.is-active{background:var(--accent);color:white;transform:translateY(-3px) scale(1.08);box-shadow:0 12px 22px -12px var(--accent);outline:none}
+  .amenity-preview{margin-top:1.25rem;overflow:hidden;border-radius:1rem;background:white;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+  .amenity-preview img{width:100%;height:11rem;object-fit:cover;display:block}
+  .amenity-preview img.pop{animation:amenityPop .45s ease}
+  @keyframes amenityPop{from{opacity:.25;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+  .amenity-preview figcaption{padding:.9rem 1rem}
+  .amenity-preview strong{display:block;color:var(--accent);font-size:1rem}
+  .amenity-preview span{display:block;margin-top:.3rem;font-size:.88rem;line-height:1.45;color:var(--color-muted)}
   .guide-cover {
     background:
       radial-gradient(70% 60% at 50% 110%, rgb(226 88 34 / 0.35), transparent 70%),
