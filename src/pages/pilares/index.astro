@@ -102,7 +102,7 @@ const steps = [
         {
           PILLARS.map((pillar, index) => (
             <li class="reveal" style={`--reveal-delay: ${index * 100}ms`}>
-              <a href={pillar.href} class="pillar-link">
+              <a href={pillar.href} class={`pillar-link vivid vivid-${index+1}`}>
                 <span class="num text-3xl">{pillar.number}</span>
                 <span class="font-display text-xl font-bold">{pillar.label}</span>
                 <span class="link-arrow mt-auto pt-6 text-sm">

@@ -15,6 +15,7 @@ const layers = [
   { number: '03', title: 'Colaboradores locales', text: 'Las que llegan a través de nuestra red de colaboradores locales.' },
 ];
 
+const expPhotos=['/cards/exp-pato.jpg','/cards/exp-carta-sellada.jpg','/cards/exp-mapa.jpg','/cards/exp-carta-futuro.jpg','/cards/exp-explorador.jpg','/cards/exp-atardecer.jpg'];
 const totalAmenities = amenities.categories.reduce((sum, category) => sum + category.items.length, 0);
 ---
 
@@ -39,7 +40,7 @@ const totalAmenities = amenities.categories.reduce((sum, category) => sum + cate
       <ol class="mt-8 grid gap-5 md:grid-cols-3">
         {
           layers.map((layer, index) => (
-            <li class="card reveal p-8" style={`--reveal-delay: ${index * 100}ms`}>
+            <li class={`card reveal vivid vivid-${index+1} p-8`} style={`--reveal-delay: ${index * 100}ms`}>
               <span class="num text-4xl">{layer.number}</span>
               <h3 class="h-card mt-5">{layer.title}</h3>
               <p class="mt-3 text-muted">{layer.text}</p>
@@ -62,8 +63,8 @@ const totalAmenities = amenities.categories.reduce((sum, category) => sum + cate
       <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {
           FEATURED_EXPERIENCES.map((experience, index) => (
-            <li class="experience reveal" style={`--reveal-delay: ${(index % 3) * 100}ms`}>
-              <span class="num text-lg">{String(index + 1).padStart(2, '0')}</span>
+            <li class={`experience reveal vivid vivid-${(index%6)+1}`} style={`--reveal-delay: ${(index % 3) * 100}ms`}>
+              <span class="photo-wrap"><img class="card-photo" src={expPhotos[index]} alt={experience.name} loading="lazy" /></span><span class="num text-lg">{String(index + 1).padStart(2, '0')}</span>
               <h3 class="mt-3 font-display text-[1.45rem] leading-tight font-bold">{experience.name}</h3>
               <p class="mt-3 text-[0.975rem] text-muted">{experience.story}</p>
               <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label="Encaje">
