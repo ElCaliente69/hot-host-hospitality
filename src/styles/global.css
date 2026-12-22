@@ -427,3 +427,13 @@
   }
   html.js .reveal.is-visible { opacity: 1; transform: none; }
 }
+
+  /* Tarjetas vivas: color con criterio, no en todo */
+  .vivid{--accent:#e25822;--soft:#fff1e6;border-top:6px solid var(--accent)!important;background:linear-gradient(160deg,var(--soft),var(--color-paper) 58%)!important;transition:transform .35s ease,box-shadow .35s ease}
+  .vivid:hover{transform:translateY(-6px);box-shadow:0 24px 45px -22px color-mix(in srgb,var(--accent) 60%,transparent)}
+  .vivid-2{--accent:#0f766e;--soft:#e6f6f2}.vivid-3{--accent:#7c3aed;--soft:#f1eaff}.vivid-4{--accent:#b45309;--soft:#fff6df}.vivid-5{--accent:#be185d;--soft:#ffeaf2}.vivid-6{--accent:#0369a1;--soft:#e6f3fb}
+  .vivid .num,.vivid .eyebrow{color:var(--accent)}
+  .card-photo{width:100%;height:10.5rem;object-fit:cover;display:block;transition:transform .6s ease}
+  .vivid:hover .card-photo{transform:scale(1.05)}
+  .photo-wrap{overflow:hidden;border-radius:.9rem;margin-bottom:1.25rem}
+  @media (prefers-reduced-motion:reduce){.vivid,.card-photo{transition:none}.vivid:hover{transform:none}}
