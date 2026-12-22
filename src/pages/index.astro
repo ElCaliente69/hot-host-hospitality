@@ -15,6 +15,7 @@ const diyPains = [
   'Ajustar precios a ojo',
   'Competir en un mercado donde todo el mundo se parece',
 ];
+const pillarPhotos=['/cards/pilar-metodo.jpg','/cards/pilar-canal.jpg','/cards/pilar-experiencias.jpg'];
 const managerPains = ['Comunicación fría', 'Cero personalidad', 'La sensación de que tu propiedad es una más de cien'];
 ---
 
@@ -83,8 +84,8 @@ const managerPains = ['Comunicación fría', 'Cero personalidad', 'La sensación
         {
           PILLARS.map((pillar, index) => (
             <li class="reveal" style={`--reveal-delay: ${index * 110}ms`}>
-              <a href={pillar.href} class="pillar-card group">
-                <span class="num text-4xl">{pillar.number}</span>
+              <a href={pillar.href} class={`pillar-card group vivid vivid-${index+1}`}>
+                <span class="photo-wrap"><img class="card-photo" src={pillarPhotos[index]} alt="" loading="lazy" /></span><span class="num text-4xl">{pillar.number}</span>
                 <h3 class="h-card mt-6">{pillar.label}</h3>
                 <p class="mt-3 text-muted">{pillar.summary}</p>
                 <span class="link-arrow mt-auto pt-8">

@@ -29,7 +29,7 @@ import { ANALYZE_HREF } from '../data/navigation';
       <ul class="grid items-stretch gap-6 lg:grid-cols-3">
         {
           TIERS.map((tier, index) => (
-            <li class:list={['tier reveal', { 'is-featured on-dark': tier.recommended }]} style={`--reveal-delay: ${index * 100}ms`}>
+            <li class:list={['tier reveal vivid', `vivid-${index+1}`, { 'is-featured on-dark': tier.recommended }]} style={`--reveal-delay: ${index * 100}ms`}>
               {tier.recommended && <p class="tier-badge">Recomendado</p>}
               <h3 class="font-display text-[1.9rem] font-bold">{tier.name}</h3>
               <p class="mt-5 flex items-baseline gap-2">

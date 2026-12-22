@@ -21,7 +21,7 @@ import { ANALYZE_HREF } from '../data/navigation';
           STEPS.map((step, index) => (
             <li class="timeline-step reveal">
               <span class="timeline-num num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <div class="card p-7 sm:p-9">
+              <div class={`card vivid vivid-${index+1} p-7 sm:p-9`}>
                 <p class="font-ui text-xs font-semibold tracking-[0.2em] text-fire-deep uppercase">Paso {index + 1}</p>
                 <h2 class="mt-3 font-display text-[clamp(1.4rem,1.2rem+0.8vw,1.85rem)] leading-tight font-bold">{step.title}</h2>
                 <p class="mt-3 text-lg text-muted">{step.text}</p>
