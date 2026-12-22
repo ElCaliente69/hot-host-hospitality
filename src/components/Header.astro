@@ -228,12 +228,16 @@ const isSection = (href: string) => path === href || path.startsWith(`${href}/`)
   .menu-toggle[aria-expanded='true'] .menu-bars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
   .mobile-menu {
-    position: fixed;
-    inset: 4.5rem 0 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - 4.5rem);
+    z-index: 60;
     overflow-y: auto;
     overscroll-behavior: contain;
     background:
-      radial-gradient(70% 45% at 100% 100%, rgb(226 88 34 / 0.22), transparent 70%),
+      radial-gradient(70% 45% at 100% 100%, rgb(226 88 34 / 0.34), transparent 70%),
       var(--color-ink);
   }
   .mobile-link {

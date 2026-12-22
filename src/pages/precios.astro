@@ -7,13 +7,18 @@ import { ANALYZE_HREF } from '../data/navigation';
 ---
 
 <BaseLayout
-  title="Precios"
-  description="Tres niveles de gestión con comisión pura sobre ingresos netos y sin cuota fija: Basic 20%, Essentials 25% e Iconic 30%. Publicados, sin sorpresas."
+  title="Precios de gestión de alquiler turístico en Sevilla"
+  description="Precios de gestión de alquiler turístico en Sevilla: Basic 20%, Essentials 25% e Iconic 30% + IVA sobre ingresos netos, sin cuota fija. Publicados, sin sorpresas."
+  faq={[
+    { question: '¿La comisión incluye IVA?', answer: 'No. Basic 20%, Essentials 25% e Iconic 30% son porcentajes sobre ingresos netos, más IVA.' },
+    { question: '¿Cuánto dura el contrato de gestión?', answer: 'La duración inicial prevista es de 36 meses, ajustable según la propiedad. Los 3 primeros meses son de prueba: si el propietario se va en ese periodo, no paga los gastos. Pasada la prueba, la salida anticipada requiere preaviso de 60 días y liquidación de los gastos incurridos por Hot Host.' },
+    { question: '¿Hay cuota fija?', answer: 'No hay cuota fija adicional: es comisión pura sobre ingresos netos, más IVA.' },
+  ]}
 >
   <PageHero
     eyebrow="Precios"
     crumbs={[{ label: 'Precios' }]}
-    lead="Comisión pura sobre ingresos netos, sin cuota fija adicional. Tres niveles, publicados abiertamente."
+    lead="Comisión pura sobre ingresos netos, más IVA, sin cuota fija adicional. Tres niveles, publicados abiertamente."
   >
     <Fragment slot="title">Basic, Essentials o Iconic: <span class="accent">20%, 25% o 30%.</span></Fragment>
   </PageHero>
@@ -29,7 +34,7 @@ import { ANALYZE_HREF } from '../data/navigation';
               <h3 class="font-display text-[1.9rem] font-bold">{tier.name}</h3>
               <p class="mt-5 flex items-baseline gap-2">
                 <span class="tier-price font-display font-bold">{tier.commission}%</span>
-                <span class="text-sm opacity-80">de los ingresos netos</span>
+                <span class="text-sm opacity-80">+ IVA sobre ingresos netos</span>
               </p>
               <ul class="mt-7 mb-9 grid gap-3.5 border-t border-current/15 pt-7">
                 {tier.features.map((feature) => (
@@ -119,6 +124,18 @@ import { ANALYZE_HREF } from '../data/navigation';
         </p>
         <a href="/como-funciona" class="link-arrow mt-auto pt-8">Ver cómo funciona <span aria-hidden="true">→</span></a>
       </article>
+    </div>
+  </section>
+
+  <section class="section bg-sand" aria-labelledby="faq-precios">
+    <div class="container-x max-w-3xl">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 id="faq-precios" class="h-section mt-4">Antes de decidir</h2>
+      <div class="mt-8 grid gap-6">
+        <article><h3 class="h-card">¿La comisión incluye IVA?</h3><p class="mt-2 text-muted">No: 20%, 25% o 30% sobre ingresos netos, <strong class="text-ink">más IVA</strong>. Sin cuota fija adicional.</p></article>
+        <article><h3 class="h-card">¿Cuánto dura el contrato?</h3><p class="mt-2 text-muted">Duración inicial prevista de <strong class="text-ink">36 meses, ajustable según la propiedad</strong>. Los <strong class="text-ink">3 primeros meses son de prueba</strong>: si te vas en ese periodo, no pagas los gastos. Pasada la prueba, salida anticipada con <strong class="text-ink">preaviso de 60 días</strong> y liquidación de los gastos incurridos por Hot Host.</p></article>
+        <article><h3 class="h-card">¿Qué es la participación en HHH Experiences?</h3><p class="mt-2 text-muted">Tu porcentaje (15%, 30% o 50% según nivel) del margen que generen las experiencias vendidas en tu propiedad.</p></article>
+      </div>
     </div>
   </section>
 

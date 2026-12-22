@@ -40,7 +40,7 @@ export const TIERS: Tier[] = [
     commission: 20,
     recommended: false,
     features: [
-      'Gestión operativa esencial',
+      'Gestión operativa completa con estándares hoteleros',
       'Redes sociales: 1 pieza por semana',
       'Web de reservas esencial',
       '15% de participación en el margen de HHH Experiences',
@@ -52,6 +52,7 @@ export const TIERS: Tier[] = [
     commission: 25,
     recommended: true,
     features: [
+      'Gestión operativa completa con estándares hoteleros',
       'Redes sociales: 3 piezas por semana, hasta 3 canales',
       'Web propia sincronizada por PMS/API',
       '30% de participación en el margen de HHH Experiences',
@@ -63,6 +64,7 @@ export const TIERS: Tier[] = [
     commission: 30,
     recommended: false,
     features: [
+      'Gestión operativa completa con estándares hoteleros',
       'Redes multicanal: 5 piezas por semana + derivados',
       'Producción audiovisual premium y dron',
       'Web premium con embudos y SEO local',
@@ -73,7 +75,7 @@ export const TIERS: Tier[] = [
 
 /** Filas de la tabla comparativa. `true` = incluido, `null` = no incluido. */
 export const TIER_COMPARISON: { label: string; values: [string | true | null, string | true | null, string | true | null] }[] = [
-  { label: 'Comisión sobre ingresos netos', values: ['20%', '25%', '30%'] },
+  { label: 'Comisión sobre ingresos netos (+ IVA)', values: ['20%', '25%', '30%'] },
   { label: 'Gestión operativa con estándares hoteleros', values: [true, true, true] },
   {
     label: 'Redes sociales',

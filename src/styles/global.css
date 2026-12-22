@@ -81,6 +81,7 @@
     html { scroll-behavior: auto; }
   }
   body {
+    overflow-x: clip;
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -90,7 +91,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
-  html.menu-open body { overflow: hidden; }
+  html.menu-open body {
+    overflow-x: clip; overflow: hidden; }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
@@ -137,7 +139,7 @@
   }
   .bg-ember {
     background:
-      radial-gradient(55% 75% at 92% 108%, rgb(226 88 34 / 0.3), transparent 70%),
+      radial-gradient(55% 75% at 92% 108%, rgb(226 88 34 / 0.42), transparent 70%),
       radial-gradient(45% 55% at 4% -12%, rgb(192 159 36 / 0.13), transparent 70%),
       var(--color-ink);
   }
@@ -164,7 +166,7 @@
   }
   .on-dark .eyebrow { color: var(--color-fire); }
 
-  .h-display { font-size: clamp(2.35rem, 1.35rem + 4.3vw, 4.5rem); }
+  .h-display { font-size: clamp(2.05rem, 1.35rem + 4.3vw, 4.5rem); overflow-wrap: break-word; }
   .h-page { font-size: clamp(2.15rem, 1.35rem + 3.4vw, 3.9rem); }
   .h-section { font-size: clamp(1.85rem, 1.3rem + 2.3vw, 2.9rem); }
   .h-card { font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem); }

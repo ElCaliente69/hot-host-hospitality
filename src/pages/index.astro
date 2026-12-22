@@ -18,27 +18,33 @@ const diyPains = [
 const managerPains = ['Comunicación fría', 'Cero personalidad', 'La sensación de que tu propiedad es una más de cien'];
 ---
 
-<BaseLayout description="Gestión de alquiler vacacional con estándares hoteleros, canal de reserva propio y experiencias que hacen que los huéspedes vuelvan — sin perder el trato humano.">
+<BaseLayout description="Gestión de alquiler vacacional en Sevilla con estándares hoteleros, canal de reserva propio y experiencias que hacen que los huéspedes vuelvan, sin perder el trato humano.">
   <!-- Portada -->
   <section class="on-dark bg-ember relative overflow-hidden">
-    <div class="container-x grid items-center gap-14 pt-16 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pt-24 lg:pb-28">
+    <div class="container-x grid items-center gap-10 pt-10 pb-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pt-24 lg:pb-28">
       <div>
-        <p class="eyebrow">{SITE.slogan}</p>
+        <p class="eyebrow">Gestión de alquiler vacacional en Sevilla</p>
         <h1 class="h-display mt-6 text-snow">
           Tu propiedad tiene <span class="accent">más potencial</span> del que le estás pidiendo.
         </h1>
         <p class="lead mt-7 max-w-2xl">
-          Gestión con estándares hoteleros, canal de reserva propio y experiencias que hacen que los huéspedes vuelvan — sin perder el trato humano por el camino.
+          Para propietarios de 1 a 3 viviendas en Sevilla: estándares hoteleros, canal de reserva propio y experiencias con alma, para cuidar tu casa, tus huéspedes y el valor de tu inmueble a largo plazo.
         </p>
-        <div class="mt-10 flex flex-wrap gap-4">
+        <div class="mt-8 flex flex-wrap gap-3">
           <a href={ANALYZE_HREF} class="btn btn-primary">Analizar mi propiedad <span aria-hidden="true">→</span></a>
           <a href="/pilares" class="btn btn-ghost">Ver los 3 pilares</a>
         </div>
       </div>
-      <PillarHouse class="mx-auto w-full max-w-md lg:max-w-none" />
+      <PillarHouse class="mx-auto w-full max-w-sm lg:max-w-none" />
     </div>
     <div class="container-x" aria-hidden="true">
       <div class="rule-diamond opacity-60"><span></span></div>
+    </div>
+  </section>
+
+  <section class="bg-sand" aria-label="Transparencia">
+    <div class="container-x py-8 text-center">
+      <p class="mx-auto max-w-3xl text-muted"><strong class="text-ink">Estamos lanzando Hot Host y captando nuestras primeras propiedades en Sevilla.</strong> Sin testimonios inventados: trato directo con el fundador y 13 años de trayectoria personal en hostelería.</p>
     </div>
   </section>
 
