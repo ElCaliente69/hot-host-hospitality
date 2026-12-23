@@ -3,7 +3,7 @@
  *
  * Portado tal cual de la web anterior (hhosthospitality.com/assets/app.js?v=20260727-5):
  * mismos campos, mismas validaciones, mismo payload (version 3) y mismo envío por
- * formulario nativo + iframe oculto al Web App de Apps Script "Hot Host - Integración web",
+ * formulario nativo + iframe oculto al Web App de Apps Script "Soul Host - Integración web",
  * que responde con postMessage. El backend no se ha tocado.
  *
  * Cambios respecto al original:
@@ -50,7 +50,7 @@ const FORM = {
   driveNotConfigured: 'La subida directa no está disponible ahora. Añade un enlace compartido a las fotografías.',
   driveUploadError: 'No se pudieron enviar las fotografías a Google Drive. Inténtalo de nuevo o añade un enlace.',
   privacyConsent:
-    'Autorizo a Hot Host Hospitality a utilizar los datos y fotografías enviados únicamente para evaluar esta solicitud.',
+    'Autorizo a Soul Host Hospitality a utilizar los datos y fotografías enviados únicamente para evaluar esta solicitud.',
   validation: {
     required: 'Este campo es obligatorio.',
     email: 'Introduce una dirección de correo válida.',
@@ -809,7 +809,7 @@ function setupContactForm() {
 
     // Nuevo: fuera de producción no se envía nada real (ver cabecera del archivo).
     if (!isProductionOrigin) {
-      console.info('[Hot Host] Vista previa: payload que se enviaría (sin fotos):', Object.assign({ version: 3, photos: selectedPhotos.length }, metadata));
+      console.info('[Soul Host] Vista previa: payload que se enviaría (sin fotos):', Object.assign({ version: 3, photos: selectedPhotos.length }, metadata));
       status.textContent = FORM.status.previewOnly;
       status.dataset.kind = 'warning';
       form.dispatchEvent(new CustomEvent('hot-host-submission-result', {
