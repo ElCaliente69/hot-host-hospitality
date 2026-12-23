@@ -20,7 +20,7 @@ import { APPS_SCRIPT_ENDPOINT, SITE } from '../config';
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
-    <title>Solicitud segura · Hot Host Hospitality</title>
+    <title>Solicitud segura · Soul Host Hospitality</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style is:inline>
       @font-face { font-family: 'Playfair Display'; font-weight: 600 800; font-display: swap; src: url(/fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2) format('woff2'); }
@@ -46,7 +46,7 @@ import { APPS_SCRIPT_ENDPOINT, SITE } from '../config';
     <main>
       <div class="brand">
         <img src="/logo-mark.svg" alt="" width="44" height="44" />
-        <div><strong>HOT HOST</strong><span>HOSPITALITY</span></div>
+        <div><strong>SOUL HOST</strong><span>HOSPITALITY</span></div>
       </div>
       <div class="content">
         <span class="label">Enlace privado</span>
@@ -68,7 +68,7 @@ import { APPS_SCRIPT_ENDPOINT, SITE } from '../config';
 
         if (!type || !/^[a-f0-9]{64}$/i.test(token) || !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(endpoint)) {
           title.textContent = 'Enlace no válido';
-          message.textContent = 'Abre el enlace incluido en el último correo de Hot Host Hospitality o escribe a ' + contactEmail + '.';
+          message.textContent = 'Abre el enlace incluido en el último correo de Soul Host Hospitality o escribe a ' + contactEmail + '.';
           return;
         }
 
