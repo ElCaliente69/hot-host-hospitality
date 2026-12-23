@@ -35,7 +35,7 @@ export const MAIN_NAV: NavLink[] = [
   { label: 'Pilares', href: '/pilares' },
   { label: 'Cómo funciona', href: '/como-funciona' },
   { label: 'Precios', href: '/precios' },
-  { label: 'Sobre Hot Host', href: '/sobre-hot-host' },
+  { label: 'Sobre Soul Host', href: '/sobre-soul-host' },
   { label: 'Contacto', href: '/contacto' },
 ];
 

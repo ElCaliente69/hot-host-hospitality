@@ -43,7 +43,7 @@ export const TIERS: Tier[] = [
       'Gestión operativa completa con estándares hoteleros',
       'Redes sociales: 1 pieza por semana',
       'Web de reservas esencial',
-      '15% de participación en el margen de HHH Experiences',
+      '15% de participación en el margen de Soul Host Experiences',
     ],
   },
   {
@@ -55,7 +55,7 @@ export const TIERS: Tier[] = [
       'Gestión operativa completa con estándares hoteleros',
       'Redes sociales: 3 piezas por semana, hasta 3 canales',
       'Web propia sincronizada por PMS/API',
-      '30% de participación en el margen de HHH Experiences',
+      '30% de participación en el margen de Soul Host Experiences',
     ],
   },
   {
@@ -68,7 +68,7 @@ export const TIERS: Tier[] = [
       'Redes multicanal: 5 piezas por semana + derivados',
       'Producción audiovisual premium y dron',
       'Web premium con embudos y SEO local',
-      '50% de participación en el margen de HHH Experiences',
+      '50% de participación en el margen de Soul Host Experiences',
     ],
   },
 ];
@@ -86,7 +86,7 @@ export const TIER_COMPARISON: { label: string; values: [string | true | null, st
     values: ['Esencial', 'Propia, sincronizada por PMS/API', 'Premium, con embudos y SEO local'],
   },
   { label: 'Producción audiovisual premium y dron', values: [null, null, true] },
-  { label: 'Participación en el margen de HHH Experiences', values: ['15%', '30%', '50%'] },
+  { label: 'Participación en el margen de Soul Host Experiences', values: ['15%', '30%', '50%'] },
 ];
 
 export interface Experience {
@@ -121,7 +121,7 @@ export const FEATURED_EXPERIENCES: Experience[] = [
   {
     name: 'El Mapa Prohibido',
     story:
-      'Un mapa dibujado a mano por Hot Host con lugares donde casi ningún turista entra, cada uno con su pequeña historia.',
+      'Un mapa dibujado a mano por Soul Host con lugares donde casi ningún turista entra, cada uno con su pequeña historia.',
     property: 'Cualquier propiedad',
     stay: 'Cualquier estancia',
     route: 'Con ruta local',

@@ -1,16 +1,16 @@
 {
   "cover": {
-    "eyebrow": "HOT HOST HOSPITALITY",
+    "eyebrow": "SOUL HOST HOSPITALITY",
     "title": "Guía de Amenities",
     "subtitle": "23 detalles con identidad propia, pensados para que una propiedad deje de ser un alojamiento más.",
-    "footer": "Hospitalidad con personalidad"
+    "footer": "Hospitalidad con alma"
   },
   "intro": {
     "eyebrow": "Nuestro estándar",
     "title": "El valor está en los detalles",
     "paragraphs": [
       "En un mercado donde casi todos los anuncios se parecen, lo que hace destacar a una propiedad no es el precio más bajo — es lo que se siente al llegar. Un buen amenity no es un capricho decorativo: es lo que convierte una estancia correcta en una estancia memorable, y una estancia memorable en una reseña de cinco estrellas, una tarifa más alta y un huésped que vuelve.",
-      "Esta es la guía que usamos puertas adentro en Hot Host para equipar cada propiedad que gestionamos. Reúne 23 detalles organizados en cuatro grupos —Bienvenida, Efecto WOW, Confort y detalle, y Práctico— que, juntos, elevan cualquier alojamiento muy por encima de la media."
+      "Esta es la guía que usamos puertas adentro en Soul Host para equipar cada propiedad que gestionamos. Reúne 23 detalles organizados en cuatro grupos —Bienvenida, Efecto WOW, Confort y detalle, y Práctico— que, juntos, elevan cualquier alojamiento muy por encima de la media."
     ],
     "quote": "Una propiedad no compite solo por precio. Compite por lo que se recuerda al volver a casa."
   },
@@ -18,7 +18,7 @@
     "eyebrow": "Una última cosa",
     "title": "¿Y quién paga todo esto?",
     "paragraphs": [
-      "Aquí va la parte que casi nadie cuenta: en Hot Host, buena parte de estos detalles no se facturan al propietario. Se incorporan poco a poco con cargo a nuestro propio margen operativo — no como un gasto extra en su cuenta.",
+      "Aquí va la parte que casi nadie cuenta: en Soul Host, buena parte de estos detalles no se facturan al propietario. Se incorporan poco a poco con cargo a nuestro propio margen operativo — no como un gasto extra en su cuenta.",
       "¿Por qué? Porque preferimos que usted vea el resultado, no el coste: una propiedad que cada vez vale más, cobra más y acumula mejores reseñas. Y como nuestra comisión es un porcentaje de esos ingresos, si a usted le va mejor, a nosotros también.",
       "Es como repartir un pastel: en vez de pelearnos por el tamaño de la porción, preferimos hacer el pastel más grande para los dos. Cada altavoz inteligente o juego de sábanas premium que añadimos es, literalmente, comprar un trozo de pastel más grande — solo que lo pagamos primero nosotros, con la certeza de que va a crecer para ambos."
     ],
@@ -26,7 +26,7 @@
     "cta_body": "Si quiere saber qué nivel de amenities le conviene a su alojamiento —y cuánto podría subir su tarifa media con ellos— escríbanos. Sin compromiso.",
     "cta_email": "direccion@hhosthospitality.com",
     "cta_web": "hhosthospitality.com",
-    "signature": "Hot Host Hospitality — Hospitalidad con personalidad"
+    "signature": "Soul Host Hospitality — Hospitalidad con alma"
   },
   "categories": [
     {
@@ -81,7 +81,7 @@
         {
           "icon": "diffuser",
           "name": "Difusor de aroma de firma",
-          "blurb": "Un olor propio y reconocible en todas las propiedades Hot Host, para que, aunque cambie el piso, la sensación de llegar sea siempre la misma."
+          "blurb": "Un olor propio y reconocible en todas las propiedades Soul Host, para que, aunque cambie el piso, la sensación de llegar sea siempre la misma."
         }
       ]
     },
