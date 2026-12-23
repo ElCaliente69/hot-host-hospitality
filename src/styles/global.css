@@ -437,3 +437,11 @@
   .vivid:hover .card-photo{transform:scale(1.05)}
   .photo-wrap{overflow:hidden;border-radius:.9rem;margin-bottom:1.25rem}
   @media (prefers-reduced-motion:reduce){.vivid,.card-photo{transition:none}.vivid:hover{transform:none}}
+/* Soul Host: ribetes del logo (arco morisco, estrella, dorado) con moderación */
+.brand-logo{width:2.6rem;height:3.15rem;object-fit:cover;border-radius:999px 999px 6px 6px;border:1px solid rgb(184 134 43/.65);box-shadow:0 0 0 3px rgb(184 134 43/.14)}
+.brand-logo-lg{width:3.4rem;height:4.15rem}
+.site-header{border-bottom:3px double rgb(184 134 43/.55)}
+.eyebrow::before{content:"✦ ";color:var(--color-gold)}
+.card,.amenity-category{border-top:3px solid rgb(184 134 43/.55)}
+.rule-diamond span{background:var(--color-gold);transform:rotate(45deg)}
+h1,h2{letter-spacing:.01em}
