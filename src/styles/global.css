@@ -42,9 +42,9 @@
   --color-coal-2: #1f1d19;
   --color-gold: #c09f24;
   --color-gold-ink: #7d6716;
-  --color-fire: #e25822;
-  --color-fire-deep: #c2461a;
-  --color-fire-darker: #a63a14;
+  --color-fire: #b8862b;
+  --color-fire-deep: #8a621f;
+  --color-fire-darker: #6f4e18;
   --color-cream: #fbf7ee;
   --color-sand: #f3ecdd;
   --color-paper: #ffffff;
@@ -139,7 +139,7 @@
   }
   .bg-ember {
     background:
-      radial-gradient(55% 75% at 92% 108%, rgb(226 88 34 / 0.42), transparent 70%),
+      radial-gradient(55% 75% at 92% 108%, rgb(184 134 43 / 0.42), transparent 70%),
       radial-gradient(45% 55% at 4% -12%, rgb(192 159 36 / 0.13), transparent 70%),
       var(--color-ink);
   }
@@ -429,7 +429,7 @@
 }
 
   /* Tarjetas vivas: color con criterio, no en todo */
-  .vivid{--accent:#e25822;--soft:#fff1e6;border-top:6px solid var(--accent)!important;background:linear-gradient(160deg,var(--soft),var(--color-paper) 58%)!important;transition:transform .35s ease,box-shadow .35s ease}
+  .vivid{--accent:#b8862b;--soft:#f7ecd4;border-top:6px solid var(--accent)!important;background:linear-gradient(160deg,var(--soft),var(--color-paper) 58%)!important;transition:transform .35s ease,box-shadow .35s ease}
   .vivid:hover{transform:translateY(-6px);box-shadow:0 24px 45px -22px color-mix(in srgb,var(--accent) 60%,transparent)}
   .vivid-2{--accent:#0f766e;--soft:#e6f6f2}.vivid-3{--accent:#7c3aed;--soft:#f1eaff}.vivid-4{--accent:#b45309;--soft:#fff6df}.vivid-5{--accent:#be185d;--soft:#ffeaf2}.vivid-6{--accent:#0369a1;--soft:#e6f3fb}
   .vivid .num,.vivid .eyebrow{color:var(--accent)}
