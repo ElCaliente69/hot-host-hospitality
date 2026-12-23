@@ -121,7 +121,7 @@ export const FEATURED_EXPERIENCES: Experience[] = [
   {
     name: 'El Mapa Prohibido',
     story:
-      'Un mapa dibujado a mano por Soul Host con lugares donde casi ningún turista entra, cada uno con su pequeña historia.',
+      'Un mapa de Soul Host, impreso o digital, con lugares donde casi ningún turista entra, cada uno con su pequeña historia. Y de bienvenida, una notita escrita a mano.',
     property: 'Cualquier propiedad',
     stay: 'Cualquier estancia',
     route: 'Con ruta local',
