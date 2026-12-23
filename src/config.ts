@@ -3,9 +3,9 @@
  * Los datos legales vienen de la web actual (JSON-LD y aviso legal de hhosthospitality.com).
  */
 export const SITE = {
-  name: 'Hot Host Hospitality',
-  shortName: 'Hot Host',
-  slogan: 'Hospitalidad con personalidad',
+  name: 'Soul Host Hospitality',
+  shortName: 'Soul Host',
+  slogan: 'Hospitalidad con alma',
   url: 'https://hhosthospitality.com',
   locale: 'es_ES',
   email: 'direccion@hhosthospitality.com',
@@ -27,7 +27,7 @@ export const SITE = {
 } as const;
 
 /**
- * Web App de Google Apps Script ("Hot Host - Integración web"). Es el mismo endpoint
+ * Web App de Google Apps Script ("Soul Host - Integración web"). Es el mismo endpoint
  * público que usaba la web anterior (assets/config.js). No es un secreto: va en el HTML.
  */
 export const APPS_SCRIPT_ENDPOINT =
