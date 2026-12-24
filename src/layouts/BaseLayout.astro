@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
+import '../scripts/site.ts';
 
 interface Props {
   /** Título de la página (sin el nombre de la marca). Omitir en la portada. */
@@ -17,6 +18,7 @@ const pageTitle = title ? `${title} · ${SITE.name}` : `Gestión de alquiler vac
 const pathname = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/+$/, '') || '/';
 const canonical = new URL(pathname, SITE.url).href;
 const ogImage = new URL('/og-image.jpg', SITE.url).href;
+const priceRange = `${SITE.currencySymbol}${SITE.priceMin}-${SITE.currencySymbol}${SITE.priceMax}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -32,20 +34,18 @@ const jsonLd = {
       telephone: SITE.phone,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Sevilla',
+        addressLocality: SITE.legal.city,
         addressRegion: 'Andalucía',
         addressCountry: 'ES',
       },
       areaServed: 'Worldwide',
-      knowsAbout: [
-        'Gestión de alquiler vacacional',
-        'Gestión de apartamentos turísticos',
-        'Gestión de alquiler turístico',
-        'Gestión de propiedades en alquiler',
-        'Administración de alquiler vacacional',
-        'Gestión integral de alquiler vacacional',
-        'Gestión de alquiler vacacional para propietarios',
-      ],
+      priceRange,
+      foundingDate: SITE.founded,
+      founder: {
+        '@type': 'Person',
+        name: SITE.founder.name,
+        jobTitle: SITE.founder.role,
+      },
       sameAs: [SITE.instagram],
     },
     {
@@ -53,30 +53,19 @@ const jsonLd = {
       '@id': `${SITE.url}/#website`,
       url: `${SITE.url}/`,
       name: SITE.name,
-      inLanguage: 'es-ES',
+      inLanguage: 'es',
       publisher: { '@id': `${SITE.url}/#organization` },
     },
     {
       '@type': 'WebPage',
-      '@id': canonical,
+      '@id': `${canonical}#webpage`,
       url: canonical,
       name: pageTitle,
       description,
       isPartOf: { '@id': `${SITE.url}/#website` },
       about: { '@id': `${SITE.url}/#organization` },
-      inLanguage: 'es-ES',
-      ...(faq.length
-        ? {
-            mainEntity: {
-              '@type': 'FAQPage',
-              mainEntity: faq.map((item) => ({
-                '@type': 'Question',
-                name: item.question,
-                acceptedAnswer: { '@type': 'Answer', text: item.answer },
-              })),
-            },
-          }
-        : {}),
+      inLanguage: 'es',
+      ...(faq.length ? { mainEntity: { '@type': 'FAQPage', mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) } } : {}),
     },
   ],
 };
@@ -87,16 +76,21 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.name} />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -104,7 +98,12 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0b3b4a" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-regular.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-700.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-v34-latin-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-v34-latin-700.woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
@@ -116,3 +115,19 @@ const jsonLd = {
     <Footer />
   </body>
 </html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--color-ink);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: 0 0 0.5rem 0;
+  }
+  .skip-link:focus {
+    left: 0;
+  }
+</style>
