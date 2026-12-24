@@ -3,7 +3,6 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
-import '../scripts/site.ts';
 
 interface Props {
   /** Título de la página (sin el nombre de la marca). Omitir en la portada. */
@@ -14,11 +13,12 @@ interface Props {
 }
 
 const { title, description, noindex = false, faq = [] } = Astro.props;
+
 const pageTitle = title ? `${title} · ${SITE.name}` : `Gestión de alquiler vacacional · ${SITE.name}`;
 const pathname = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/+$/, '') || '/';
 const canonical = new URL(pathname, SITE.url).href;
 const ogImage = new URL('/og-image.jpg', SITE.url).href;
-const priceRange = `${SITE.currencySymbol}${SITE.priceMin}-${SITE.currencySymbol}${SITE.priceMax}`;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -35,18 +35,11 @@ const jsonLd = {
       address: {
         '@type': 'PostalAddress',
         addressLocality: SITE.legal.city,
-        addressRegion: 'Andalucía',
         addressCountry: 'ES',
       },
       areaServed: 'Worldwide',
-      priceRange,
-      foundingDate: SITE.founded,
-      founder: {
-        '@type': 'Person',
-        name: SITE.founder.name,
-        jobTitle: SITE.founder.role,
-      },
-      sameAs: [SITE.instagram],
+      priceRange: '20%-30% + IVA sobre ingresos netos',
+      founder: { '@type': 'Person', name: SITE.founder.fullName, jobTitle: SITE.founder.role },
     },
     {
       '@type': 'WebSite',
@@ -62,11 +55,21 @@ const jsonLd = {
       url: canonical,
       name: pageTitle,
       description,
-      isPartOf: { '@id': `${SITE.url}/#website` },
-      about: { '@id': `${SITE.url}/#organization` },
       inLanguage: 'es',
-      ...(faq.length ? { mainEntity: { '@type': 'FAQPage', mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) } } : {}),
+      isPartOf: { '@id': `${SITE.url}/#website` },
     },
+    ...(faq.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: faq.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -76,58 +79,73 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0b0b" />
-    <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="color-scheme" content="light" />
+
+
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+
+    <link rel="preload" href="/fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/S6uyw4BMUTPHjx4wXg.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={SITE.name} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image:alt" content="Soul Host Hospitality — Hospitalidad con alma" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-regular.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-600.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-700.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-v34-latin-600.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-v34-latin-700.woff2" crossorigin />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <Header />
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/site';
+    </script>
   </body>
 </html>
 
 <style is:global>
   .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
     z-index: 100;
-    background: var(--color-ink);
-    color: #fff;
-    padding: 0.75rem 1rem;
-    border-radius: 0 0 0.5rem 0;
+    padding: 0.75rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transform: translateY(-160%);
+    transition: transform 0.2s ease;
   }
   .skip-link:focus {
-    left: 0;
+    transform: none;
+  }
+  main:focus {
+    outline: none;
   }
 </style>
