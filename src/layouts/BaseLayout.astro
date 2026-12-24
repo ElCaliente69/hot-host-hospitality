@@ -58,18 +58,14 @@ const jsonLd = {
       inLanguage: 'es',
       isPartOf: { '@id': `${SITE.url}/#website` },
     },
-    ...(faq.length
-      ? [
-          {
-            '@type': 'FAQPage',
-            mainEntity: faq.map((item) => ({
-              '@type': 'Question',
-              name: item.question,
-              acceptedAnswer: { '@type': 'Answer', text: item.answer },
-            })),
-          },
-        ]
-      : []),
+    ...(faq.length ? [{
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    }] : []),
   ],
 };
 ---
@@ -90,7 +86,6 @@ const jsonLd = {
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-
 
     <link rel="preload" href="/fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/S6uyw4BMUTPHjx4wXg.woff2" as="font" type="font/woff2" crossorigin />
@@ -142,10 +137,6 @@ const jsonLd = {
     transform: translateY(-160%);
     transition: transform 0.2s ease;
   }
-  .skip-link:focus {
-    transform: none;
-  }
-  main:focus {
-    outline: none;
-  }
+  .skip-link:focus { transform: none; }
+  main:focus { outline: none; }
 </style>
